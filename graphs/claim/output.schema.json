@@ -1,0 +1,142 @@
+{
+  "type": "object",
+  "properties": {
+    "clock": {
+      "type": "object",
+      "properties": {
+        "laytime_used_minutes": {
+          "type": "number"
+        },
+        "expired_at": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "demurrage_minutes": {
+          "type": "number"
+        },
+        "demurrage_cents": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "despatch_minutes": {
+          "type": "number"
+        },
+        "despatch_cents": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "refused": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "laytime_used_minutes",
+        "expired_at",
+        "demurrage_minutes",
+        "demurrage_cents",
+        "despatch_minutes",
+        "despatch_cents",
+        "refused"
+      ],
+      "additionalProperties": false
+    },
+    "bar": {
+      "type": "object",
+      "properties": {
+        "deadline_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "days_left": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "barred": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "deadline_minutes",
+        "days_left",
+        "barred"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "required_mask": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "provided_mask": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "presentable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "required_mask",
+        "provided_mask",
+        "missing",
+        "presentable"
+      ],
+      "additionalProperties": false
+    },
+    "strictness": {
+      "type": "string",
+      "enum": [
+        "strict",
+        "list_only",
+        "unclear"
+      ]
+    },
+    "checklist": {
+      "type": "string"
+    },
+    "presentable": {
+      "type": "boolean"
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "clock",
+    "bar",
+    "coverage",
+    "strictness",
+    "checklist",
+    "presentable",
+    "problems"
+  ],
+  "additionalProperties": false
+}

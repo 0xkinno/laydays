@@ -47,6 +47,43 @@ The court cases and market figures cited are real and linked.
 
 ---
 
+## What's new: Laydays on Graph Sharding (Expansion Round)
+
+Laydays used to call a model for every step, even for hours the calendar had already decided. It is being rebuilt as **four SERV graphs** of typed steps, each called like a model with its `gr_` id. The rule for the split: **code where the charter party's own terms decide, a Jev decision where a rulebook must be read, and an agent only where the rulebooks still disagree or a person needs words.**
+
+**Status, stated plainly.** The graph sources, the scripts, the client, the two-clock gate, the verifier and the pages are built and tested in this branch. The graphs themselves are generated in the SERV console from [`graphs/*/prompt.md`](graphs), so no graph id and no console run is claimed anywhere until the console gives one. Every number below is marked with how it was measured.
+
+| Graph | What it does | Designed steps |
+|---|---|---|
+| [`laydays-log`](graphs/log/graph.md) | Turns the ship's log into typed intervals. Stock phrases are read by a table in code, only unusual lines reach a small model | 3 scripts, 1 agent, 1 decision |
+| [`laydays-rule`](graphs/rule/graph.md) | Settles hours by the terms in code, rules the rest on three Jev decisions (one per rulebook), sends conflicts to a larger model, and keeps the weighing a suggestion for a person | 3 scripts, 4 decisions, 2 agents |
+| [`laydays-claim`](graphs/claim/graph.md) | The clock and the money, the days before the time bar, and the documents, in the same bit mask the contract checks | 5 scripts, 2 decisions, 2 agents |
+| [`laydays-answer`](graphs/answer/graph.md) | Reads the charterer's objections, settles arithmetic in code, concedes or holds clause readings against the stored rulings, briefs a person on the rest | 5 scripts, 2 decisions, 3 agents |
+
+**What the console's own guide told us, and how it shaped the design.** A run stops after 50 visits and steps run one at a time, so a whole voyage cannot loop inside one run. The rule graph therefore runs once per interval, and the orchestrator in [`lib/graphs/route.ts`](lib/graphs/route.ts) calls it in order. A script step has no network and no imports, so every script is one standalone file that the app imports as the same file ([`lib/graphs/scripts.ts`](lib/graphs/scripts.ts)). Decision steps answer only booleans and enums, so the clause a decision picks is an id from an enumerated list.
+
+**Measured now, with no model (replay harness, not a Graph Sharding run).** On the Orla Jansen voyage the scripts settle **19 of 22 intervals (86.4%) and 95.1% of the minutes**. All of those agree with the ruling the November crew made. The graph's clock and Laydays' own clock give the same $41,750.00 to the cent. Scripts executed for real; the Jev and agent answers were replayed from the November run. Source: [`proof/graph-runs/harness-share.json`](proof/graph-runs/harness-share.json), produced by `npx tsx scripts/graph-share.ts`.
+
+**Two clocks.** The graph's clock script and Laydays' own clock compute the money independently from the same rulings. A claim is not presentable unless they agree to the cent, to the minute and on the minute laytime ended ([`lib/graphs/twoClocks.ts`](lib/graphs/twoClocks.ts)). A test shows a one cent difference is refused. The graph clock is a plain script generated from the same algorithm as [`lib/laytime/clock.ts`](lib/laytime/clock.ts), and 2,000 random voyages give identical cents.
+
+**The claim carries its own trail.** Digest format 2 puts, for every hour, who settled it (code, Jev, model or a person), the graph, the run and the steps it took inside the statement digest a person signs on Base, with no contract change ([`lib/graphs/trail.ts`](lib/graphs/trail.ts)). [`/verify/orla-jansen`](https://laydays.vercel.app/verify/orla-jansen) rebuilds the digest in your browser. For the claim presented on Base Sepolia in November it matches the digest recorded onchain. Change one hour and it no longer does. The November claim shows its SERV request per hour; a format 2 sample from the harness shows the shape a graph claim carries.
+
+**A person is the end of the graph.** A conflict between rulebooks, an unclear time bar clause or an objection that needs thought stops at Meera. The larger model's weighing is only a suggestion, and only her signed ruling counts. A graph never writes a precedent.
+
+**Where to look, by criterion.**
+
+| Round criterion | Where to look |
+|---|---|
+| Graph Sharding runs the main operations; more than one graph | [`/graphs`](https://laydays.vercel.app/graphs), the four graph folders, `lib/graphs/route.ts` (log, then rule per interval, then claim, with the answer graph for objections) |
+| How well the workflow is split | The step tables in each `graph.md`, the "Where the hours went" bar on the landing page, the tests that hold each script to the app's own code |
+| How clearly it is explained | This section, [`graphs/README.md`](graphs/README.md), the X post |
+
+**What this does not show yet.** No graph has been generated in the console, so there is no console run, no console cost and no heatmap. The measured share is one voyage, and the phrase table and the terms were written while reading its log, so it is not an out-of-sample figure. The seeded voyages and the court cases are not yet run through the graphs. These gaps close when the graphs run in the console, and this section is updated with those figures and run ids.
+
+*The sections below are the November submission. They are unchanged except where marked.*
+
+---
+
 ## The problem
 
 It is day 83 of 90, 17:40 in Singapore. Meera Pillai is a demurrage analyst at a nine-ship tanker operator and she has eleven open claims. The *Orla Jansen* waited three days and nine hours beyond its laytime at Houston. The log of the port call is 41 handwritten lines: a notice of readiness, free pratique, a fog closure, rain, a hose failure, a berth shift, a strike at the terminal.

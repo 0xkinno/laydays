@@ -1,0 +1,330 @@
+{
+  "type": "object",
+  "properties": {
+    "interval": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "to": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "type": "string"
+        },
+        "cause": {
+          "type": "string"
+        },
+        "start_line": {
+          "type": "string"
+        },
+        "end_line": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "kind",
+        "cause",
+        "start_line",
+        "end_line",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "terms": {
+      "type": "object",
+      "properties": {
+        "allowed_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "commences_at": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "running_clause": {
+          "type": "string"
+        },
+        "on_demurrage_clause": {
+          "type": "string"
+        },
+        "utc_offset_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "excepted_weekday_windows": {
+          "type": "object",
+          "properties": {
+            "saturday_from_minute": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sunday": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "saturday_from_minute",
+            "sunday"
+          ],
+          "additionalProperties": false
+        },
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "string"
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "excepted",
+                  "half"
+                ]
+              },
+              "clause_id": {
+                "type": "string"
+              },
+              "applies_on_demurrage": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "cause",
+              "effect",
+              "clause_id",
+              "applies_on_demurrage"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "demurrage_clause_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allowed_minutes",
+        "commences_at",
+        "running_clause",
+        "on_demurrage_clause",
+        "utc_offset_minutes",
+        "excepted_weekday_windows",
+        "holidays",
+        "exceptions",
+        "demurrage_clause_ids"
+      ],
+      "additionalProperties": false
+    },
+    "prior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "to": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "effect": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "counts",
+                  "excepted",
+                  "half"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "effect"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cp_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "port_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "log_lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "clause_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "line_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "clause_ids",
+        "line_ids"
+      ],
+      "additionalProperties": false
+    },
+    "allowed_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "interval",
+    "terms",
+    "prior",
+    "cp_clauses",
+    "definitions",
+    "port_rules",
+    "log_lines",
+    "catalog",
+    "allowed_numbers"
+  ],
+  "additionalProperties": false
+}

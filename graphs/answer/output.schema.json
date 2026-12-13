@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "interval_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "conceded",
+              "maintained",
+              "needs_meera",
+              "upheld",
+              "rejected"
+            ]
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "interval_id",
+          "category",
+          "status",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accepted_cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "disputed_cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "letter": {
+      "type": "string"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "flagged": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "refused": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "items",
+    "accepted_cents",
+    "disputed_cents",
+    "letter",
+    "brief",
+    "flagged",
+    "refused"
+  ],
+  "additionalProperties": false
+}

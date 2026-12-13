@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "properties": {
+    "allowed_minutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "commences_at": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "rate_cents_per_day": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "despatch_half_rate": {
+      "type": "boolean"
+    },
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "to": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "counts",
+              "excepted",
+              "half"
+            ]
+          },
+          "applies_on_demurrage": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "effect",
+          "applies_on_demurrage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "completion_minutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "bar_days": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "now_minutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "bit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "key",
+          "bit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "first_page": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "first_page",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clause_text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "allowed_minutes",
+    "commences_at",
+    "rate_cents_per_day",
+    "despatch_half_rate",
+    "intervals",
+    "completion_minutes",
+    "bar_days",
+    "now_minutes",
+    "required",
+    "documents",
+    "clause_text"
+  ],
+  "additionalProperties": false
+}

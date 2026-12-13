@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "properties": {
+    "interval_id": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "REVIEW"
+      ]
+    },
+    "effect": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "counts",
+            "excepted",
+            "half"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clause_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "line_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "settled_by": {
+      "type": "string",
+      "enum": [
+        "script",
+        "jev",
+        "agent",
+        "none"
+      ]
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "applies_on_demurrage": {
+      "type": "boolean"
+    },
+    "suggestion": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "effect": {
+              "type": "string"
+            },
+            "clause_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sentences": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "effect",
+            "clause_ids",
+            "sentences"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "refused": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "interval_id",
+    "verdict",
+    "effect",
+    "clause_ids",
+    "line_ids",
+    "reason",
+    "settled_by",
+    "path",
+    "applies_on_demurrage",
+    "suggestion",
+    "refused"
+  ],
+  "additionalProperties": false
+}

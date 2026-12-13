@@ -33,3 +33,24 @@ Run on 15 November 2026 by `scripts/probe-serv.ts`, raw results with every reque
 - **Out of credit.** When the balance cannot cover a request's estimated ceiling, the API refuses before inference with a message naming the balance. The usage doc says each request can include model inference, reasoning generation, Prompt Guard evaluation, audit or repair work and Shadow Agent validation as separate billable parts. The reported `usage` shows only tokens.
 - **Empty clause ids.** The plain model, without Multipath or the Shadow Agent hint, often returns an empty string for the clause id of a silent branch where the contract says "none". Laydays normalises that in code.
 - **x402 settlement.** The first paid call on 15 November was accepted by our route and then refused at the facilitator's settlement step with an RPC parameter error. The retry settled.
+
+
+## Graph Sharding (Expansion Round), December 2026
+
+Answers marked "docs" come from the console's own Graphs guide (read from the console bundle on 13 December 2026), not from a run. Questions marked "open" are for the first console runs.
+
+| Question | Answer | Source |
+|---|---|---|
+| Is there an API that creates a graph? | None found: /v1/graphs on the inference host returns Not found, and the console routes are the single page app. Graphs are generated in the console. | probe, 13 Dec |
+| How many steps can a run take? | 50 visits by default; steps run one at a time. A loop over a whole voyage does not fit, so the rule graph runs once per interval. | docs |
+| What can a script do? | Generated JavaScript in a sandbox, no network, no files, no imports. | docs |
+| What does a decision answer? | Only booleans and string enums, always on Jev. | docs |
+| What if the input does not match the input schema? | It is reshaped by an extra model call, so Laydays sends the exact shape. | docs |
+| Can a graph call my tools? | Yes: an agent step can pause the run, the app answers with function_call_output and previous_response_id, 10 minute wait, at most 10 pauses. Laydays does not use this yet; chain reads stay in app code. | docs |
+| Streaming? | Refused with 400. | docs |
+| Does the API response carry cost and step trace? | open | |
+| Does Jev return a confidence? | open | |
+| Can an agent node use serv_prompt_guard, serv_shadow_agent or a multipath model? | open | |
+| Largest input accepted; latency of a run vs a single call | open | |
+| Credit hold per run versus real cost | open | |
+| Is a newer Sol better than gpt-6.1-sol on weigh_conflict? | open: gpt-6.2-sol is listed by /v1/models | probe, 13 Dec |

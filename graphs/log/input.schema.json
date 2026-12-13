@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "raw_log": {
+      "type": "string"
+    },
+    "default_offset_minutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "notice_minutes": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "raw_log",
+    "default_offset_minutes",
+    "notice_minutes"
+  ],
+  "additionalProperties": false
+}

@@ -10,6 +10,7 @@ import { useRole } from "@/lib/useRole";
 
 const LINKS = [
   { href: "/desk", label: "Desk" },
+  { href: "/graphs", label: "Graphs" },
   { href: "/proof", label: "Proof" },
   { href: "/break", label: "Break it" },
   { href: "/agents", label: "For agents" },

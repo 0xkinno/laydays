@@ -1,0 +1,17 @@
+{
+  "note": "The structured form of the demo charter party's own terms, written by hand from data/demo/cp-clauses.json. The graph scripts read this; no model produces it.",
+  "allowed_minutes": 2160,
+  "commences_at": 29783370,
+  "running_clause": "CP-1",
+  "on_demurrage_clause": "CP-8",
+  "utc_offset_minutes": -300,
+  "excepted_weekday_windows": { "saturday_from_minute": 720, "sunday": true },
+  "holidays": ["2026-07-03", "2026-09-07"],
+  "exceptions": [
+    { "kind": "stoppage_start", "cause": "rain", "effect": "excepted", "clause_id": "CP-4", "applies_on_demurrage": false },
+    { "kind": "stoppage_start", "cause": "strike", "effect": "excepted", "clause_id": "CP-5", "applies_on_demurrage": true },
+    { "kind": "stoppage_start", "cause": "shore_equipment", "effect": "excepted", "clause_id": "CP-6", "applies_on_demurrage": false },
+    { "kind": "shifting_start", "cause": "*", "effect": "half", "clause_id": "CP-3", "applies_on_demurrage": false }
+  ],
+  "demurrage_clause_ids": ["CP-5"]
+}

@@ -1,0 +1,80 @@
+{
+  "label": "harness dry run, not a Graph Sharding run: scripts executed for real, Jev and agent answers replayed from the November recorded run",
+  "date": "2026-12-13",
+  "voyage": "Orla Jansen, 22 intervals",
+  "log": {
+    "lines": 41,
+    "matched_by_phrase_table": 39,
+    "unmatched": 2,
+    "untrusted": 0
+  },
+  "intervals": {
+    "total": 22,
+    "script": 19,
+    "jev": 2,
+    "agent": 0,
+    "review": 1
+  },
+  "minutes": {
+    "total": 7060,
+    "script": 6715,
+    "jev": 215,
+    "agent": 0,
+    "review": 130
+  },
+  "share_by_script_percent": {
+    "intervals": 86.4,
+    "minutes": 95.1
+  },
+  "script_settled_agreeing_with_november": {
+    "agree": 19,
+    "of": 19,
+    "disagree": []
+  },
+  "open_after_scripts": [
+    {
+      "id": "I02",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "weigh_conflict",
+        "reason_holds",
+        "final_checks"
+      ]
+    },
+    {
+      "id": "I18",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "write_reason",
+        "final_checks"
+      ]
+    },
+    {
+      "id": "I22",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "write_reason",
+        "final_checks"
+      ]
+    }
+  ],
+  "two_clocks": {
+    "agree": true,
+    "app_cents": "4175000",
+    "graph_cents": "4175000"
+  },
+  "floor_cents_matches_november": true,
+  "rule_graph_model_step_visits": 13
+}

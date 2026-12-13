@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "claim_cents": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "rate_cents_per_day": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "to": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "cents": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "clock_minutes": {
+            "type": "number"
+          },
+          "statement_minutes": {
+            "type": "number"
+          },
+          "calendar_note": {
+            "type": "string"
+          },
+          "rulings_run_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "effect",
+          "text",
+          "from",
+          "to",
+          "cents",
+          "clock_minutes",
+          "statement_minutes",
+          "calendar_note",
+          "rulings_run_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "allowed_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "email",
+    "claim_cents",
+    "rate_cents_per_day",
+    "intervals",
+    "allowed_numbers"
+  ],
+  "additionalProperties": false
+}

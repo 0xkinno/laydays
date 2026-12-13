@@ -20,6 +20,8 @@ export default function Proof() {
     ["Both error directions", show("errors_summary"), "Hours wrongly excepted against wrongly counted. Documents wrongly flagged missing against wrongly passed."],
     ["Cost per claim", `$${s.costUsd.toFixed(4)}`, "From the recorded Orla Jansen run, summed over every SERV call."],
     ["Full voyages, live", show("full_runs_summary"), "The whole Orla Jansen voyage ruled start to finish through live SERV, several times. Count, latency and token cost are measured, not estimated."],
+    ["Hours settled by code", show("gs_harness_share"), "Which hours the charter party's own terms settle in a script with no model, and whether those agree with the November rulings. A replay harness, not yet a console run."],
+    ["Two clocks", show("gs_harness_two_clocks"), "The graph's clock script and Laydays' own clock compute the money separately. A claim is not presentable unless they agree to the cent."],
     ["Onchain record", show("onchain_summary"), "Presentation, the two refusals, funding, answer and settlement on Base Sepolia."],
     ["Rulebook loop", show("loop_summary"), "Version 1 against version 2 of the house rules on new seeded voyages, answers set by code."],
     ["End to end", show("e2e_summary"), "Two wallets, a browser, and every step a real transaction."],

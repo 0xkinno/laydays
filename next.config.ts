@@ -8,6 +8,9 @@ const config: NextConfig = {
     "/api/status": ["./proof/runs/watch-*.json"],
     "/api/stats": ["./proof/runs/onchain-*.json"],
     "/api/statement": ["./proof/runs/onchain-*.json"],
+    "/graphs": ["./proof/graph-runs/**"],
+    "/verify/[voyageId]": ["./graphs/**", "./data/demo/**", "./proof/runs/onchain-*.json"],
+    "/api/verify/[voyageId]": ["./graphs/**", "./data/demo/**", "./proof/runs/onchain-*.json"],
     "/api/pack": ["./proof/runs/onchain-*.json", "./data/demo/**"],
   },
 };

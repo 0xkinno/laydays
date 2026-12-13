@@ -8,6 +8,8 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/primitives";
 import { demoSummary, local } from "@/lib/view";
 import { fact } from "@/lib/facts/read";
 import { DEMO } from "@/lib/serv/rulebooks.generated";
+import { ShareBar } from "@/components/graphs/ShareBar";
+import { harnessShare } from "@/lib/graphs/status";
 
 const SOURCES = [
   ["Dry bulk demurrage alone is estimated at 8 to 10 billion dollars in fees a year; daily rates run 15,000 to 30,000 dollars.", "https://marcura.com/blog/demurrage-claims-leakage", "Marcura"],
@@ -20,6 +22,7 @@ const SOURCES = [
 
 export default function Home() {
   const s = demoSummary();
+  const hs = harnessShare();
   const items = s.intervals.map((i) => ({ id: i.id, minutes: i.minutes, effect: i.effect }));
   const closure = s.intervals.find((i) => i.verdict === "REVIEW") ?? s.intervals[1];
   const pick = ["I09", "I13", "I15", "I11"].map((id) => s.intervals.find((i) => i.id === id)).filter(Boolean) as typeof s.intervals;
@@ -68,15 +71,26 @@ export default function Home() {
           <Link href={`/trace/${closure.id}`} className="mt-8 inline-flex min-h-[44px] items-center text-sm underline underline-offset-4">Open the trace of this ruling</Link>
         </Chapter>
 
-        <Chapter n="04" tag="The clock and the bar" title="A complete claim, before day 90, or nothing.">
+        <Chapter n="04" tag="Graph Sharding" title="Where the hours went.">
+          {hs ? (
+            <>
+              <p className="max-w-2xl text-[17px] leading-relaxed text-ink-soft">Laydays used to call a model for every step. It is now four SERV graphs. Code settles every hour the charter party&rsquo;s own terms decide, three Jev decisions rule the rest, one per rulebook, and a larger model reads only the hours where the rulebooks still disagree.</p>
+              <div className="glass edge mt-8 rounded-[24px] p-6 sm:p-8"><ShareBar minutes={hs.minutes} total={hs.minutes.total} /></div>
+              <p className="mt-4 max-w-2xl text-sm text-ink-soft">{hs.intervals.script} of {hs.intervals.total} intervals of the demo voyage settled by script, {hs.script_settled_agreeing_with_november.agree} of {hs.script_settled_agreeing_with_november.of} matching the November rulings. Replay harness, {hs.date}: the scripts ran, the model answers were replayed.</p>
+              <Link href="/graphs" className="mt-6 inline-flex min-h-[44px] items-center text-sm underline underline-offset-4">See the four graphs and every step</Link>
+            </>
+          ) : null}
+        </Chapter>
+
+        <Chapter n="05" tag="The clock and the bar" title="A complete claim, before day 90, or nothing.">
           <Bento docs={docs} total={s.usd(s.floorCents)} day={day} />
         </Chapter>
 
-        <Chapter n="05" tag="The loop" title="From a handwritten log to a signed claim.">
+        <Chapter n="06" tag="The loop" title="From a handwritten log to a signed claim.">
           <Loop />
         </Chapter>
 
-        <Chapter n="06" tag="Proof" title="Measured against what courts decided.">
+        <Chapter n="07" tag="Proof" title="Measured against what courts decided.">
           <Stagger className="grid gap-4 sm:grid-cols-3">
             <StaggerItem><GlowCard className="h-full p-6"><p className="tag text-ink-soft">Court replay</p><p className="display mt-2 text-4xl">{courtAgree !== null ? `${courtAgree} of ${courtTotal}` : "Not yet run"}</p><p className="mt-2 text-sm text-ink-soft">Reported English judgments on laytime and time bars. Misses are published.</p></GlowCard></StaggerItem>
             <StaggerItem><GlowCard className="h-full p-6"><p className="tag text-ink-soft">Cost of the demo claim</p><p className="display mt-2 text-4xl">${s.costUsd.toFixed(3)}</p><p className="mt-2 text-sm text-ink-soft">{s.intervals.length} intervals ruled in the recorded live run.</p></GlowCard></StaggerItem>
@@ -85,7 +99,7 @@ export default function Home() {
           <Link href="/proof" className="mt-6 inline-flex min-h-[44px] items-center text-sm underline underline-offset-4">Read the full scorecard, including the misses</Link>
         </Chapter>
 
-        <Chapter n="07" tag="For agents" title="Pay two cents, get one ruling.">
+        <Chapter n="08" tag="For agents" title="Pay two cents, get one ruling.">
           <p className="max-w-2xl text-[17px] leading-relaxed text-ink-soft">Any agent can ask for one interval to be ruled against a set of clauses over x402, in test USDC on Base Sepolia. The answer carries the clause, the verdict and the SERV request id.</p>
           <p className="mt-3 max-w-2xl text-sm text-ink-soft">Pricing is a hypothesis: an analyst who spends 2,520 to 4,200 hours a year on manual claim processing would pay a per-claim desk price well above the cost of a run.</p>
           <Link href="/agents" className="glass mt-6 inline-flex h-11 items-center rounded-[12px] px-5 text-sm font-medium">See the paid route</Link>
