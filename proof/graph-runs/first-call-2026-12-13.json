@@ -1,0 +1,13 @@
+{
+  "note": "First live call of a console graph, before our scripts were pasted in. The graph ran SERV's own generated script steps, not ours.",
+  "date": "2026-12-13",
+  "graph": "laydays-log",
+  "graph_id": "gr_b2f84861ca10785b",
+  "run_id": "69b0ba6a-29f5-4541-b44f-986339d8f9a9",
+  "http_status": 200,
+  "duration_ms": 8491,
+  "usage": { "input_tokens": 6469, "output_tokens": 1893, "reasoning_tokens": 701 },
+  "input": "data/demo/sof.txt (41 lines), default_offset_minutes -300, notice_minutes 360",
+  "finding": "The graph answered in the right schema but returned 13 intervals with numeric line ids ('6', '9'), against the 22 intervals with ids I01 to I22 that our build_intervals script produces from the same log. The generated scripts are not ours, so pasting our script files is required before any figure counts.",
+  "answer_in_api_response_has_cost": false
+}
