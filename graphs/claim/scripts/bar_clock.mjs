@@ -5,5 +5,6 @@ export default function barClock(input) {
   const deadline = input.completion_minutes + input.bar_days * 1440;
   const minutesLeft = deadline - input.now_minutes;
   const daysLeft = Math.floor(minutesLeft / 1440);
-  return { result: { deadline_minutes: deadline, minutes_left: minutesLeft, days_left: daysLeft, barred: minutesLeft < 0 }, case: minutesLeft < 0 ? "barred" : "open" };
+  // Both outcomes go on to read_bar_clause, so this step does not route and returns the plain object.
+  return { deadline_minutes: deadline, minutes_left: minutesLeft, days_left: daysLeft, barred: minutesLeft < 0 };
 }

@@ -70,6 +70,6 @@ export class ReplayHarness implements GraphRunner {
     const bar = SCRIPTS.claim.bar_clock({ completion_minutes: input.completion_minutes, bar_days: input.bar_days, now_minutes: input.now_minutes });
     const cov = SCRIPTS.claim.coverage({ required: input.required, documents: (input.documents ?? []).map((d: { name: string; kind?: string }) => ({ name: d.name, kind: d.kind })) });
     steps.push("graph_clock", "bar_clock", "read_bar_clause", "doc_kind", "coverage", "bar_strictness", "write_checklist", "final_checks");
-    return SCRIPTS.claim.final_checks({ clock, bar: bar.result, coverage: cov, strictness: "strict", note: "", allowed_numbers: [] });
+    return SCRIPTS.claim.final_checks({ clock, bar, coverage: cov, strictness: "strict", note: "", allowed_numbers: [] });
   }
 }
