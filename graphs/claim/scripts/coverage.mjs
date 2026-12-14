@@ -16,7 +16,7 @@ function coverageInner(input) {
     requiredMask |= 1 << r.bit;
     if (provided.has(r.key)) providedMask |= 1 << r.bit; else missing.push(r.key);
   }
-  const unreadable = docs.filter((d) => d.kind === "unreadable").map((d) => d.name);
+  const unreadable = docs.filter((d) => d.kind === "unreadable").length; // the schema wants a count
   return {
     result: { required_mask: requiredMask >>> 0, provided_mask: providedMask >>> 0, missing, unreadable, presentable: missing.length === 0 },
     case: missing.length === 0 ? "complete" : "incomplete",
