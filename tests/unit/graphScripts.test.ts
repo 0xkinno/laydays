@@ -195,12 +195,20 @@ import docCursorStep from "../../graphs/claim/scripts/doc_cursor.mjs";
 import coverageStep from "../../graphs/claim/scripts/coverage.mjs";
 import claimFinal from "../../graphs/claim/scripts/final_checks.mjs";
 describe("claim scripts take the shapes the console may hand them", () => {
-  it("doc_cursor never reads past the list", () => {
-    expect((docCursorStep({ documents: [{ name: "a", first_page: "x" }], matched: [] }) as any).case).toBe("next");
-    expect((docCursorStep({ documents: [{ name: "a", first_page: "x" }], matched: ["nor"] }) as any).case).toBe("done");
-    expect((docCursorStep({ documents: { 0: { name: "a" } }, matched: undefined }) as any).result.document.name).toBe("a");
-    expect((docCursorStep({ documents: undefined, matched: [] }) as any).case).toBe("done");
-    expect((docCursorStep({ documents: [{ name: "a" }], matched: 5 }) as any).case).toBe("done");
+  it("doc_cursor walks the list using matched.kinds and matched.latest, and always ends", () => {
+    const docs = [{ name: "a", first_page: "x", sha256: "1" }, { name: "b", first_page: "y", sha256: "2" }];
+    let m: any = { kinds: null, latest: null };
+    const seen: string[] = [];
+    for (let k = 0; k < 10; k++) {
+      const r: any = docCursorStep({ documents: docs, matched: m });
+      if (r.case === "done") { expect(r.result.matched).toEqual(["nor", "sof"]); expect(r.result.document).toBeNull(); break; }
+      seen.push(r.result.document.name);
+      m = { kinds: r.result.matched, latest: seen.length === 1 ? "nor" : "sof" };
+      expect(k).toBeLessThan(5);
+    }
+    expect(seen).toEqual(["a", "b"]);
+    expect((docCursorStep({ documents: Array.from({ length: 13 }, () => docs[0]), matched: { kinds: null, latest: null } }) as any).result.refused).toMatch(/More than 12/);
+    expect((docCursorStep({ documents: [], matched: { kinds: null, latest: null } }) as any).case).toBe("done");
   });
   it("coverage accepts objects or bare kinds", () => {
     const req = [{ key: "nor", bit: 0 }, { key: "sof", bit: 1 }];
