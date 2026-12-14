@@ -35,6 +35,7 @@ export default function buildIntervals(input) {
 }
 
 function toMinutes(stamp, defaultOffset) {
+  if (typeof stamp === "number" && Number.isFinite(stamp)) return stamp; // already minutes since the epoch (UTC)
   const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::\d{2})?(Z|[+-]\d{2}:?\d{2})?$/.exec(stamp || "");
   if (!m) return null;
   let off = defaultOffset;

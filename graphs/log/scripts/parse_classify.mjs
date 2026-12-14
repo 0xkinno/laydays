@@ -68,12 +68,12 @@ export default function parseClassify(input) {
     if (!hit) { unmatched.push({ line_id: ln.id, text: ln.text }); continue; }
     let [, kind, cause] = hit;
     if (kind === "ALLFAST_RESUME") { kind = open === "shifting_start" ? "shifting_end" : "all_fast"; cause = open === "shifting_start" ? "terminal_request" : "none"; }
-    if (flagged && kind !== "remark") { events.push({ line_id: ln.id, at: local(minutes, offset), kind: "remark", cause: "none" }); continue; }
+    if (flagged && kind !== "remark") { events.push({ line_id: ln.id, at: minutes, kind: "remark", cause: "none" }); continue; }
     if (/_start$/.test(kind)) open = kind; else if (/_end$/.test(kind)) open = null;
-    events.push({ line_id: ln.id, at: local(minutes, offset), kind, cause });
+    events.push({ line_id: ln.id, at: minutes, kind, cause });
   }
   return {
-    result: { lines: lines.map((l) => { const mm = parseTime(l.stamp, offset); return { line_id: l.id, at: mm === null ? "" : local(mm, offset), text: l.text }; }), events, unmatched, untrusted, matched_share_percent: lines.length ? Math.round((events.length / lines.length) * 1000) / 10 : 0 },
+    result: { lines: lines.map((l) => { const mm = parseTime(l.stamp, offset); return { line_id: l.id, at: mm, text: l.text }; }), events, unmatched, untrusted, matched_share_percent: lines.length ? Math.round((events.length / lines.length) * 1000) / 10 : 0 },
     case: unmatched.length ? "needs_reader" : "all_matched",
   };
 }
@@ -88,8 +88,3 @@ function parseTime(stamp, defaultOffset) {
   return utc - off;
 }
 
-function local(minutes, offset) {
-  const d = new Date((minutes + offset) * 60000);
-  const p = (n) => String(n).padStart(2, "0");
-  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + "T" + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
-}
