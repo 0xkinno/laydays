@@ -3,7 +3,7 @@
 // is present. The checklist note may only contain numbers that come from the facts. The result has exactly the shape
 // of the graph's output schema, so SERV needs no extra model call to write the reply.
 
-export default function finalChecks(input) {
+function finalChecksInner(input) {
   const { clock, bar, coverage, strictness, note, allowed_numbers: allowedNumbers } = input;
   const problems = [];
   if (!clock || clock.refused) problems.push("the clock refused: " + (clock ? clock.refused : "it did not run"));
@@ -27,4 +27,9 @@ export default function finalChecks(input) {
     },
     case: problems.length === 0 ? "presentable" : "not_presentable",
   };
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function finalChecks(input) {
+  return finalChecksInner(input).result;
 }

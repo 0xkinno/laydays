@@ -38,7 +38,7 @@ export class ReplayHarness implements GraphRunner {
     if (p.result.unmatched.length) steps.push("read_unmatched_lines");
     const b = SCRIPTS.log.build_intervals({ events: p.result.events, read_events: [], notice_minutes: input.notice_minutes, default_offset_minutes: input.default_offset_minutes });
     steps.push("build_intervals", "log_fit");
-    return SCRIPTS.log.assemble({ built: b, parsed: p.result, fit: b.gaps.length ? "usable_with_gaps" : "usable" }).result;
+    return SCRIPTS.log.assemble({ built: b, parsed: p.result, fit: b.gaps.length ? "usable_with_gaps" : "usable" });
   }
 
   private rule(input: any, steps: string[]) {
@@ -47,7 +47,7 @@ export class ReplayHarness implements GraphRunner {
     steps.push("settle_by_terms");
     if (s.case === "settled") {
       steps.push("final_checks");
-      return SCRIPTS.rule.final_checks({ interval: iv, catalog: input.catalog, settled: s.result, allowed_numbers: input.allowed_numbers }).result;
+      return SCRIPTS.rule.final_checks({ interval: iv, catalog: input.catalog, settled: s.result, allowed_numbers: input.allowed_numbers });
     }
     const r = rec(iv.id);
     if (!r) throw new GraphError("laydays-rule", null, `harness has no recorded answers for ${iv.id}`, null);
@@ -62,7 +62,7 @@ export class ReplayHarness implements GraphRunner {
       interval: iv, catalog: input.catalog, precedence: prec.result,
       weighed: conflict ? { effect: r.ruling.resolvedEffect, clause_ids: r.ruling.clause_ids, sentences: r.ruling.reason } : null,
       holds: conflict ? "supported" : null, reason_text: conflict ? null : r.ruling.reason, allowed_numbers: input.allowed_numbers,
-    }).result;
+    });
   }
 
   private claim(input: any, steps: string[]) {
@@ -70,6 +70,6 @@ export class ReplayHarness implements GraphRunner {
     const bar = SCRIPTS.claim.bar_clock({ completion_minutes: input.completion_minutes, bar_days: input.bar_days, now_minutes: input.now_minutes });
     const cov = SCRIPTS.claim.coverage({ required: input.required, documents: (input.documents ?? []).map((d: { name: string; kind?: string }) => ({ name: d.name, kind: d.kind })) });
     steps.push("graph_clock", "bar_clock", "read_bar_clause", "doc_kind", "coverage", "bar_strictness", "write_checklist", "final_checks");
-    return SCRIPTS.claim.final_checks({ clock: clock.result, bar: bar.result, coverage: cov.result, strictness: "strict", note: "", allowed_numbers: [] }).result;
+    return SCRIPTS.claim.final_checks({ clock, bar: bar.result, coverage: cov, strictness: "strict", note: "", allowed_numbers: [] });
   }
 }

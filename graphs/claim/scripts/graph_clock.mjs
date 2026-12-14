@@ -4,7 +4,7 @@
 // unless both clocks agree to the cent (see lib/graphs/twoClocks.ts). Money here is integer cents in a number,
 // which is exact for every amount this product can reach (rate times half minutes stays below 2^53).
 
-export default function graphClock(input) {
+function graphClockInner(input) {
   const allowedHalf = input.allowed_minutes * 2;
   const sorted = [...input.intervals].sort((a, b) => a.from - b.from);
   for (let i = 0; i < sorted.length; i++) {
@@ -58,4 +58,9 @@ export default function graphClock(input) {
   function refuse(why) {
     return { result: { laytime_used_minutes: 0, expired_at: null, demurrage_minutes: 0, demurrage_cents: 0, despatch_minutes: 0, despatch_cents: 0, lines: [], refused: why }, case: "refused" };
   }
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function graphClock(input) {
+  return graphClockInner(input).result;
 }

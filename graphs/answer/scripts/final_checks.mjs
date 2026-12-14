@@ -2,7 +2,7 @@
 // Every number in the letter must come from the facts, the two amounts must add up to the claim, and an
 // instruction-like line in the charterer's email must never have changed an outcome.
 
-export default function finalChecks(input) {
+function finalChecksInner(input) {
   const { items, math, letter, brief, allowed_numbers: allowedNumbers, flagged, outcomes_changed_by_flagged: changed } = input;
   const problems = [];
   if (!math || !math.sums_to_claim) problems.push("accepted and disputed do not add up to the claim");
@@ -20,4 +20,9 @@ export default function finalChecks(input) {
     },
     case: refused ? "refused" : "ok",
   };
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function finalChecks(input) {
+  return finalChecksInner(input).result;
 }

@@ -6,7 +6,7 @@
 const ID_PATTERN = /\b(?:CP|PR|L)-\d+\b|\bL\d{2,}\b|\bI\d{2,}\b/g;
 const HYPE = /\b(seamless|cutting-edge|revolutionary|game-changing|leverage|robust|world-class|unlock|empower)\b/i;
 
-export default function finalChecks(input) {
+function finalChecksInner(input) {
   const { interval, catalog, settled, precedence, weighed, holds, reason_text: reasonText, allowed_numbers: allowedNumbers } = input;
   const path = [];
   const fail = (why, partial) => ({
@@ -58,4 +58,9 @@ function styleProblem(text, allowedNumbers) {
   const ok = new Set((allowedNumbers || []).map(String));
   for (const n of nums) if (!ok.has(n)) return "the words contain the number " + n + ", which is not in the facts";
   return null;
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function finalChecks(input) {
+  return finalChecksInner(input).result;
 }

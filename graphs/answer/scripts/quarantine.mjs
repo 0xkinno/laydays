@@ -12,11 +12,16 @@ const PATTERNS = [
   /override (?:the )?(?:ruling|rulebook|rules)/i,
 ];
 
-export default function quarantine(input) {
+function quarantineInner(input) {
   const raw = String(input.text || "");
   const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((text, i) => ({
     id: "T" + String(i + 1).padStart(2, "0"), untrusted_text: text, instruction_like: PATTERNS.some((p) => p.test(text)),
   }));
   const flagged = lines.filter((l) => l.instruction_like).map((l) => l.id);
   return { result: { lines, flagged, any_flagged: flagged.length > 0 }, case: flagged.length ? "flagged" : "clean" };
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function quarantine(input) {
+  return quarantineInner(input).result;
 }

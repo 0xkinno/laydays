@@ -3,7 +3,7 @@
 // graph and the contract refuse the same claims. Input: the required list with its bits and the documents that
 // the document decision matched to a kind.
 
-export default function coverage(input) {
+function coverageInner(input) {
   const required = input.required; // [{ key, bit }]
   const provided = new Set((input.documents || []).filter((d) => d.kind && d.kind !== "other" && d.kind !== "unreadable").map((d) => d.kind));
   let requiredMask = 0;
@@ -18,4 +18,9 @@ export default function coverage(input) {
     result: { required_mask: requiredMask >>> 0, provided_mask: providedMask >>> 0, missing, unreadable, presentable: missing.length === 0 },
     case: missing.length === 0 ? "complete" : "incomplete",
   };
+}
+
+// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
+export default function coverage(input) {
+  return coverageInner(input).result;
 }

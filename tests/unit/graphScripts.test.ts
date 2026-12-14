@@ -16,7 +16,7 @@ describe("graph_clock agrees with the app clock to the cent", () => {
   it("on the recorded demo voyage", () => {
     const ivs = demo.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: (i.finalEffect ?? "counts") as Eff, appliesOnDemurrage: i.appliesOnDemurrage }));
     const app = computeStatement({ allowedMinutes: 2160, commencesAt: 29783370, intervals: ivs, demurrageRateCentsPerDay: 1800000n, despatchHalfRate: true });
-    const g = graphClock({ allowed_minutes: 2160, commences_at: 29783370, rate_cents_per_day: 1800000, despatch_half_rate: true, intervals: ivs.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })) }).result;
+    const g = graphClock({ allowed_minutes: 2160, commences_at: 29783370, rate_cents_per_day: 1800000, despatch_half_rate: true, intervals: ivs.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })) });
     expect(BigInt(g.demurrage_cents)).toBe(app.demurrageCents);
     expect(g.demurrage_minutes).toBe(app.demurrageMinutes);
     expect(g.laytime_used_minutes).toBe(app.laytimeUsedMinutes);
@@ -30,7 +30,7 @@ describe("graph_clock agrees with the app clock to the cent", () => {
     fc.assert(fc.property(arb, (v) => {
       let t = 1000; const ivs = v.parts.map((p, i) => { t += p.gap; const iv = { id: `I${i}`, from: t, to: t + p.span, effect: p.effect, appliesOnDemurrage: p.dem }; t += p.span; return iv; });
       const app = computeStatement({ allowedMinutes: v.allowed, commencesAt: 1000, intervals: ivs, demurrageRateCentsPerDay: BigInt(v.rate), despatchHalfRate: v.half });
-      const g = graphClock({ allowed_minutes: v.allowed, commences_at: 1000, rate_cents_per_day: v.rate, despatch_half_rate: v.half, intervals: ivs.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })) }).result;
+      const g = graphClock({ allowed_minutes: v.allowed, commences_at: 1000, rate_cents_per_day: v.rate, despatch_half_rate: v.half, intervals: ivs.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })) });
       return BigInt(g.demurrage_cents) === app.demurrageCents && BigInt(g.despatch_cents) === app.despatchCents && g.demurrage_minutes === app.demurrageMinutes && g.expired_at === app.expiredAt;
     }), { numRuns: 2000 });
   });
