@@ -11,11 +11,12 @@ function finalChecksInner(input) {
   const problems = [];
   if (!clock || clock.refused) problems.push("the clock refused: " + (clock ? clock.refused : "it did not run"));
   if (bar && bar.barred) problems.push("the time bar has passed");
-  if (coverage && !coverage.presentable) problems.push("missing documents: " + (coverage.missing || []).join(", "));
+  if (coverage && !coverage.presentable) problems.push("missing documents: " + (Array.isArray(coverage.missing) ? coverage.missing : []).join(", "));
   if (strictness === "unclear") problems.push("the time bar clause is unclear and needs a person");
   let text = typeof note === "string" ? note : "";
+  const toText = (x) => (typeof x === "string" ? x : "");
   if (/[—–]/.test(text)) { problems.push("the checklist note uses a long dash"); text = ""; }
-  const ok = new Set((allowedNumbers || []).map(String));
+  const ok = new Set((Array.isArray(allowedNumbers) ? allowedNumbers : allowedNumbers && typeof allowedNumbers === "object" ? Object.values(allowedNumbers) : []).map(String));
   for (const n of text.match(/\d+(?:[.,]\d+)*/g) || []) if (!ok.has(n)) { problems.push("the checklist note contains the number " + n + ", which is not in the facts"); text = ""; break; }
   const c = clock || {};
   return {
@@ -25,7 +26,7 @@ function finalChecksInner(input) {
         demurrage_cents: c.demurrage_cents || 0, despatch_minutes: c.despatch_minutes || 0, despatch_cents: c.despatch_cents || 0, refused: c.refused || null,
       },
       bar: { deadline_minutes: bar ? bar.deadline_minutes : 0, days_left: bar ? bar.days_left : 0, barred: bar ? bar.barred : false },
-      coverage: { required_mask: coverage ? coverage.required_mask : 0, provided_mask: coverage ? coverage.provided_mask : 0, missing: coverage && coverage.missing ? coverage.missing : [], presentable: coverage ? coverage.presentable : false },
+      coverage: { required_mask: coverage ? coverage.required_mask : 0, provided_mask: coverage ? coverage.provided_mask : 0, missing: coverage && Array.isArray(coverage.missing) ? coverage.missing : [], presentable: coverage ? coverage.presentable : false },
       strictness: strictness || "unclear", checklist: text, presentable: problems.length === 0, problems,
     },
     case: problems.length === 0 ? "presentable" : "not_presentable",
