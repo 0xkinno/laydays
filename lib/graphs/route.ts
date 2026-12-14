@@ -4,7 +4,7 @@ import { computeStatement } from "../laytime/clock";
 import { fmtLocal } from "../laytime/intervals";
 import type { RuledInterval, Statement } from "../laytime/types";
 import { GraphError, type GraphRun, type GraphRunner } from "./client";
-import { claimAnswerZ, logAnswerZ, ruleAnswerZ, type ClaimAnswer, type LogAnswer, type RuleAnswer } from "./schemas";
+import { claimAnswerZ, logAnswerZ, ruleAnswerZ, termsZ, type ClaimAnswer, type LogAnswer, type RuleAnswer } from "./schemas";
 import { compareClocks, type TwoClocks } from "./twoClocks";
 import type { Clause } from "../serv/crew/crew";
 
@@ -91,7 +91,7 @@ export async function ruleVoyageViaGraphs(args: GraphRouteArgs, runner: GraphRun
     const clauseIds = catalog.clause_ids;
     const run: GraphRun<RuleAnswer> = await runner.run("laydays-rule", {
       interval: { id: iv.id, from: iv.from, to: iv.to, kind: iv.kind, cause: iv.cause, start_line: iv.start_line, end_line: iv.end_line, text: textByLine.get(iv.start_line) ?? "" },
-      terms: args.terms, prior,
+      terms: termsZ.parse(args.terms), prior,
       cp_clauses: args.cp.clauses.map(({ id, title, text }) => ({ id, title, text })),
       definitions: args.definitions, port_rules: args.calendar.rules,
       log_lines: [...textByLine].map(([id, text]) => ({ id, text })),

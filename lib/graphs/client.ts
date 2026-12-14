@@ -66,7 +66,7 @@ export class ServGraphs implements GraphRunner {
     const res = await fetch(`${BASE()}/responses`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${this.apiKey}` },
-      body: JSON.stringify({ model: graphId, instructions }),
+      body: JSON.stringify({ model: graphId, instructions, ...(process.env.LAYDAYS_GRAPH_MAX_OUTPUT_TOKENS ? { max_output_tokens: Number(process.env.LAYDAYS_GRAPH_MAX_OUTPUT_TOKENS) } : {}) }),
       signal: AbortSignal.timeout(this.timeoutMs),
     });
     const runId = res.headers.get("x-openserv-request-id");
