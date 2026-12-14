@@ -4,11 +4,14 @@
 // of the graph's output schema, so SERV needs no extra model call to write the reply.
 
 function finalChecksInner(input) {
-  const { clock, bar, coverage, strictness, note, allowed_numbers: allowedNumbers } = input;
+  const { clock, bar, coverage, allowed_numbers: allowedNumbers } = input;
+  // The word and the note may arrive bare or wrapped in an object; take either.
+  const strictness = typeof input.strictness === "string" ? input.strictness : input.strictness && (input.strictness.strictness || input.strictness.case) || "unclear";
+  const note = typeof input.note === "string" ? input.note : input.note && typeof input.note.note === "string" ? input.note.note : "";
   const problems = [];
   if (!clock || clock.refused) problems.push("the clock refused: " + (clock ? clock.refused : "it did not run"));
   if (bar && bar.barred) problems.push("the time bar has passed");
-  if (coverage && !coverage.presentable) problems.push("missing documents: " + coverage.missing.join(", "));
+  if (coverage && !coverage.presentable) problems.push("missing documents: " + (coverage.missing || []).join(", "));
   if (strictness === "unclear") problems.push("the time bar clause is unclear and needs a person");
   let text = typeof note === "string" ? note : "";
   if (/[—–]/.test(text)) { problems.push("the checklist note uses a long dash"); text = ""; }
@@ -22,7 +25,7 @@ function finalChecksInner(input) {
         demurrage_cents: c.demurrage_cents || 0, despatch_minutes: c.despatch_minutes || 0, despatch_cents: c.despatch_cents || 0, refused: c.refused || null,
       },
       bar: { deadline_minutes: bar ? bar.deadline_minutes : 0, days_left: bar ? bar.days_left : 0, barred: bar ? bar.barred : false },
-      coverage: { required_mask: coverage ? coverage.required_mask : 0, provided_mask: coverage ? coverage.provided_mask : 0, missing: coverage ? coverage.missing : [], presentable: coverage ? coverage.presentable : false },
+      coverage: { required_mask: coverage ? coverage.required_mask : 0, provided_mask: coverage ? coverage.provided_mask : 0, missing: coverage && coverage.missing ? coverage.missing : [], presentable: coverage ? coverage.presentable : false },
       strictness: strictness || "unclear", checklist: text, presentable: problems.length === 0, problems,
     },
     case: problems.length === 0 ? "presentable" : "not_presentable",

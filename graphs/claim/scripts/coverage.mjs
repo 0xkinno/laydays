@@ -4,8 +4,11 @@
 // the document decision matched to a kind.
 
 function coverageInner(input) {
-  const required = input.required; // [{ key, bit }]
-  const provided = new Set((input.documents || []).filter((d) => d.kind && d.kind !== "other" && d.kind !== "unreadable").map((d) => d.kind));
+  const required = Array.isArray(input.required) ? input.required : []; // [{ key, bit }]
+  // The matched documents may arrive as objects with a kind, or as the kind words alone; take either.
+  const rawDocs = Array.isArray(input.documents) ? input.documents : input.documents && typeof input.documents === "object" ? Object.values(input.documents) : [];
+  const docs = rawDocs.map((d) => (typeof d === "string" ? { name: "", kind: d } : { name: (d && d.name) || "", kind: (d && (d.kind || d.case || (d.result && d.result.kind))) || "" }));
+  const provided = new Set(docs.filter((d) => d.kind && d.kind !== "other" && d.kind !== "unreadable").map((d) => d.kind));
   let requiredMask = 0;
   let providedMask = 0;
   const missing = [];
@@ -13,7 +16,7 @@ function coverageInner(input) {
     requiredMask |= 1 << r.bit;
     if (provided.has(r.key)) providedMask |= 1 << r.bit; else missing.push(r.key);
   }
-  const unreadable = (input.documents || []).filter((d) => d.kind === "unreadable").map((d) => d.name);
+  const unreadable = docs.filter((d) => d.kind === "unreadable").map((d) => d.name);
   return {
     result: { required_mask: requiredMask >>> 0, provided_mask: providedMask >>> 0, missing, unreadable, presentable: missing.length === 0 },
     case: missing.length === 0 ? "complete" : "incomplete",

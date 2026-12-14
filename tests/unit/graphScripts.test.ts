@@ -190,3 +190,27 @@ describe("the design, the prompts and the script files tell one story", () => {
     });
   }
 });
+
+import docCursorStep from "../../graphs/claim/scripts/doc_cursor.mjs";
+import coverageStep from "../../graphs/claim/scripts/coverage.mjs";
+import claimFinal from "../../graphs/claim/scripts/final_checks.mjs";
+describe("claim scripts take the shapes the console may hand them", () => {
+  it("doc_cursor never reads past the list", () => {
+    expect((docCursorStep({ documents: [{ name: "a", first_page: "x" }], matched: [] }) as any).case).toBe("next");
+    expect((docCursorStep({ documents: [{ name: "a", first_page: "x" }], matched: ["nor"] }) as any).case).toBe("done");
+    expect((docCursorStep({ documents: { 0: { name: "a" } }, matched: undefined }) as any).result.document.name).toBe("a");
+    expect((docCursorStep({ documents: undefined, matched: [] }) as any).case).toBe("done");
+    expect((docCursorStep({ documents: [{ name: "a" }], matched: 5 }) as any).case).toBe("done");
+  });
+  it("coverage accepts objects or bare kinds", () => {
+    const req = [{ key: "nor", bit: 0 }, { key: "sof", bit: 1 }];
+    expect((coverageStep({ required: req, documents: ["nor", "sof"] }) as any).presentable).toBe(true);
+    expect((coverageStep({ required: req, documents: [{ name: "n", kind: "nor" }] }) as any).missing).toEqual(["sof"]);
+    expect((coverageStep({ required: req }) as any).presentable).toBe(false);
+  });
+  it("claim final_checks takes bare or wrapped strictness and note", () => {
+    const base = { clock: { refused: null }, bar: { deadline_minutes: 1, days_left: 3, barred: false }, coverage: { required_mask: 1, provided_mask: 1, missing: [], presentable: true }, allowed_numbers: [] };
+    expect((claimFinal({ ...base, strictness: { strictness: "strict" }, note: { note: "All documents are present." } }) as any).presentable).toBe(true);
+    expect((claimFinal({ ...base, strictness: "strict", note: "ok" }) as any).strictness).toBe("strict");
+  });
+});
