@@ -30,8 +30,8 @@ export default function buildIntervals(input) {
   }
   const gaps = [];
   if (intervals.length && intervals[0].from > commencesAt) gaps.push({ from: commencesAt, to: intervals[0].from });
-  return { result: { intervals, commences_at: commencesAt, completed_at: done.at_minutes, nor_at: nor.at_minutes, nor_valid: norValid, gaps, read_by_model: read.length, refused: null }, case: gaps.length ? "has_gaps" : "ok" };
-  function stop(why) { return { result: { intervals: [], commences_at: 0, completed_at: 0, nor_at: null, nor_valid: false, gaps: [], read_by_model: 0, refused: why }, case: "refused" }; }
+  return { intervals, commences_at: commencesAt, completed_at: done.at_minutes, nor_at: nor.at_minutes, nor_valid: norValid, gaps, read_by_model: read.length, refused: null };
+  function stop(why) { return { intervals: [], commences_at: 0, completed_at: 0, nor_at: null, nor_valid: false, gaps: [], read_by_model: 0, refused: why }; }
 }
 
 function toMinutes(stamp, defaultOffset) {

@@ -38,7 +38,7 @@ export class ReplayHarness implements GraphRunner {
     if (p.result.unmatched.length) steps.push("read_unmatched_lines");
     const b = SCRIPTS.log.build_intervals({ events: p.result.events, read_events: [], notice_minutes: input.notice_minutes, default_offset_minutes: input.default_offset_minutes });
     steps.push("build_intervals", "log_fit");
-    return SCRIPTS.log.assemble({ built: b.result, parsed: p.result, fit: b.result.gaps.length ? "usable_with_gaps" : "usable" }).result;
+    return SCRIPTS.log.assemble({ built: b, parsed: p.result, fit: b.gaps.length ? "usable_with_gaps" : "usable" }).result;
   }
 
   private rule(input: any, steps: string[]) {

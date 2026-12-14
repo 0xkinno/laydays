@@ -108,8 +108,8 @@ describe("log graph scripts reproduce the November intervals on the demo log", (
   it("builds the same 22 intervals, to the minute", () => {
     const events = out.result.events;
     const r = buildIntervals({ events, notice_minutes: 360, default_offset_minutes: -300 });
-    expect(r.result.refused).toBeNull();
-    const ours = r.result.intervals as any[];
+    expect(r.refused).toBeNull();
+    const ours = r.intervals as any[];
     expect(ours.length).toBe(demo.length);
     ours.forEach((o, k) => { expect([o.from, o.to, o.kind]).toEqual([demo[k].from, demo[k].to, demo[k].kind]); });
   });
@@ -117,7 +117,7 @@ describe("log graph scripts reproduce the November intervals on the demo log", (
     const lines = parseSof(sof);
     const events = out.result.events.map((e: any) => ({ line_id: e.line_id, at: new Date(e.at * 60000).toISOString(), kind: e.kind, cause: e.cause }));
     const tl = buildTimeline(events as any, lines, 360);
-    const g = buildIntervals({ events: out.result.events, notice_minutes: 360, default_offset_minutes: -300 }).result.intervals as any[];
+    const g = buildIntervals({ events: out.result.events, notice_minutes: 360, default_offset_minutes: -300 }).intervals as any[];
     expect(g.map((x) => [x.id, x.from, x.to, x.kind])).toEqual(tl.intervals.map((x) => [x.id, x.from, x.to, x.kind]));
   });
 });
