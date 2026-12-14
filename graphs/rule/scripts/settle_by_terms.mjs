@@ -8,7 +8,7 @@ const RUNNING_KINDS = ["arrival", "anchored", "free_pratique", "nor_tendered", "
 
 export default function settleByTerms(input) {
   const { interval, terms, prior } = input;
-  const open = (why) => ({ result: out(false, null, [], "", "", false, why), case: "open" });
+  const open = (why) => ({ result: out(false, null, [], null, null, false, why), case: "open" });
   const out = (settled, effect, clauseIds, reason, rule, appliesOnDemurrage, openReason) => ({
     settled, effect, clause_ids: clauseIds, line_ids: [interval.start_line, interval.end_line], reason, rule,
     applies_on_demurrage: appliesOnDemurrage, open_reason: openReason,
@@ -43,24 +43,24 @@ export default function settleByTerms(input) {
 
   if (!rule) {
     // Time runs. It counts before expiry (CP-1) and after expiry (CP-8), so the answer is the same either way.
-    if (certainExpired) return done("counts", [terms.on_demurrage_clause], "Laytime had already ended when this hour began, so the hour counts as time on demurrage under " + terms.on_demurrage_clause + ".", "S3", false);
-    return done("counts", [terms.running_clause], "No stoppage is recorded for this hour. Time runs and counts under " + terms.running_clause + ".", "S1", false);
+    if (certainExpired) return done("counts", [terms.on_demurrage_clause], "Laytime had already ended when this hour began, so the hour counts as time on demurrage under " + terms.on_demurrage_clause + ".", "demurrage", false);
+    return done("counts", [terms.running_clause], "No stoppage is recorded for this hour. Time runs and counts under " + terms.running_clause + ".", "running", false);
   }
 
   const cause = String(interval.cause).replace(/_/g, " ");
   const stops = rule.effect === "half" ? "counts at half rate" : "is excepted";
   if (certainBefore) {
-    return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + ", and laytime had not ended when it began, so the hour " + stops + ".", "S2", !!rule.applies_on_demurrage);
+    return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + ", and laytime had not ended when it began, so the hour " + stops + ".", "exception", !!rule.applies_on_demurrage);
   }
   if (certainExpired) {
     if (rule.applies_on_demurrage) {
-      return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + " and also on demurrage, so the hour " + stops + " although laytime had ended.", "S4", true);
+      return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + " and also on demurrage, so the hour " + stops + " although laytime had ended.", "exception", true);
     }
-    return done("counts", [terms.on_demurrage_clause, rule.clause_id], "Laytime had ended when this hour began and " + rule.clause_id + " does not apply on demurrage, so the hour counts under " + terms.on_demurrage_clause + ".", "S5", false);
+    return done("counts", [terms.on_demurrage_clause, rule.clause_id], "Laytime had ended when this hour began and " + rule.clause_id + " does not apply on demurrage, so the hour counts under " + terms.on_demurrage_clause + ".", "demurrage", false);
   }
   // Laytime may or may not have ended: a clause that does not apply on demurrage could give two different answers.
   if (rule.applies_on_demurrage) {
-    return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + " both before and after laytime ends, so the hour " + stops + ".", "S4", true);
+    return done(rule.effect, [rule.clause_id], rule.clause_id + " applies to " + cause + " both before and after laytime ends, so the hour " + stops + ".", "exception", true);
   }
   return open("expiry_not_yet_certain");
 }
