@@ -60,7 +60,11 @@ export class ServGraphs implements GraphRunner {
   async run<T>(graph: GraphName, input: unknown, parse: z.ZodType<T>): Promise<GraphRun<T>> {
     const graphId = this.ids[graph];
     if (!/^gr_\w+$/.test(graphId)) throw new GraphError(graph, null, `${GRAPH_ENV[graph]} is not set`, null);
-    const instructions = JSON.stringify(input);
+    // The claim graph takes documents as name, first page and hash only; anything else in them is for the replay harness.
+    const sent = graph === "laydays-claim" && input && typeof input === "object" && Array.isArray((input as { documents?: unknown }).documents)
+      ? { ...(input as object), documents: (input as { documents: { name: string; first_page: string; sha256: string }[] }).documents.map(({ name, first_page, sha256 }) => ({ name, first_page, sha256 })) }
+      : input;
+    const instructions = JSON.stringify(sent);
     const started = Date.now();
     // No automatic retry: a second long run would not fit in a 300 second function and would be cut off with no error shown.
     const res = await fetch(`${BASE()}/responses`, {
