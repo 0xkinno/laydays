@@ -42,7 +42,7 @@ function graphClockInner(input) {
       }
     }
     demHalf += lineDemHalf;
-    lines.push({ id: iv.id, counted_minutes: countedHalf / 2, demurrage_minutes: lineDemHalf / 2, used_after_minutes: usedHalf / 2 });
+    lines.push({ laytime_used_minutes: usedHalf / 2 }); // one entry per interval: laytime used once that interval is counted (the console schema allows only this field)
   }
   const despatchHalf = usedHalf < allowedHalf ? allowedHalf - usedHalf : 0;
   const rate = input.rate_cents_per_day;
