@@ -34,7 +34,7 @@ try {
   const v = await ruleVoyageViaGraphs({
     sofRaw: sof, cp: cp as never, calendar: calendar as never, definitions: DEFINITION_IDS.map((id) => ({ id, title: id, text: "" })),
     terms: terms as never, offsetMinutes: -300, nowMinutes: (recorded as any).timeline.completedAt + 1440,
-    documents: cp.requiredDocuments.map((d) => ({ name: d.label, first_page: "", sha256: "live", kind: d.key })) as never,
+    documents: cp.requiredDocuments.map((d) => ({ name: d.label, first_page: d.label, sha256: "live", kind: d.key })) as never,
   }, runner);
   const nov = (recorded as any).intervals as { id: string; finalEffect: string | null }[];
   const agree = v.hours.filter((h) => nov.find((n) => n.id === h.id)?.finalEffect === h.finalEffect).length;

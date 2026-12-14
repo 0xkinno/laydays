@@ -116,7 +116,7 @@ export async function ruleVoyageViaGraphs(args: GraphRouteArgs, runner: GraphRun
     allowed_minutes: args.cp.laytimeAllowedMinutes, commences_at: log.output.commences_at, rate_cents_per_day: Number(args.cp.demurrageRateCentsPerDay), despatch_half_rate: args.cp.despatchHalfRate,
     intervals: floor.intervals.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })),
     completion_minutes: log.output.completed_at, bar_days: args.cp.timeBarDays, now_minutes: args.nowMinutes,
-    required: args.cp.requiredDocuments.map((d) => ({ key: d.key, bit: d.bit })), documents: args.documents ?? [],
+    required: args.cp.requiredDocuments.map((d) => ({ key: d.key, bit: d.bit })), documents: (args.documents ?? []).map(({ name, first_page, sha256 }) => ({ name, first_page, sha256 })),
     clause_text: args.cp.clauses.find((c) => /time bar/i.test(c.title))?.text ?? "",
   }, claimAnswerZ);
 
