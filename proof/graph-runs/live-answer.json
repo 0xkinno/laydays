@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "graph": "laydays-answer",
+  "runId": "9760d061-7cde-4e98-9b64-c4982f259bb6",
+  "durationMs": 8023,
+  "input": "one made-up charterer reply disputing the rain stoppage (I09) and the shore equipment break (I11) against the demo voyage's stored hours; the stored text carried no rulebook findings",
+  "output": {
+    "items": [
+      {
+        "interval_id": "I09",
+        "category": "other",
+        "status": "needs_meera",
+        "why": "referred to a person"
+      },
+      {
+        "interval_id": "I11",
+        "category": "other",
+        "status": "needs_meera",
+        "why": "referred to a person"
+      }
+    ],
+    "accepted_cents": 0,
+    "disputed_cents": 4175000,
+    "letter": "Dear Charterer,\n\nWe have referred your objections for review. The claim remains under review.\n\nYours faithfully,\nLaydays",
+    "brief": "The charterer disputes the rain stoppage, citing the terminal\u2019s account that discharge was running. The stored interval text says the terminal stopped discharge on its own instruction, but supplies no clause wording or rulebook findings. The competing accounts are unresolved on this record; no recorded finding establishes which account or interpretation governs.\nThe charterer disputes I11, describing the shore equipment as the vessel\u2019s own gear. The stored text records a shore hose failure at the manifold and discharge stopping, but does not state whose equipment it was or provide actual clause wording. No rulebook findings or stored interpretation were supplied, so ownership and the clause interpretation remain unresolved; there is no recorded finding to summarize.",
+    "flagged": [],
+    "refused": null
+  },
+  "note": "Both objections went to a person: with no stored findings in the input, the graph had nothing to recompute or judge, and the safe outcome is to withhold acceptance (accepted 0, the whole claim disputed). This is a test of the wiring, not a ruling on the dispute."
+}
