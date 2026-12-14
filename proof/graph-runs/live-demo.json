@@ -1,0 +1,486 @@
+{
+  "date": "2026-12-14",
+  "voyage": "Orla Jansen",
+  "totalMs": 23302,
+  "runs": [
+    {
+      "graph": "laydays-log",
+      "graphId": "gr_(id withheld)",
+      "runId": "3eb1739d-6fff-4776-bf9d-a873a57dfb39",
+      "ms": 1753,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "7db977bd-a234-4e09-bcf5-91dc42f46802",
+      "ms": 725,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "c19b2d62-8be2-4a17-a96a-e9a08ca6012b",
+      "ms": 2891,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "df5ee99d-d515-4fdd-889a-c43f205b6691",
+      "ms": 288,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "e14ea6d6-644c-4fac-8ad2-07129bf5f632",
+      "ms": 634,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "96c37eb4-1692-4a03-b0a5-9bbd875c79bd",
+      "ms": 312,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "207a4f63-6a20-4c56-9ee5-758b82f913cc",
+      "ms": 280,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "b8e13059-b54d-4970-9587-cc71451837ec",
+      "ms": 276,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "3d680640-66b5-4a38-8153-5b26e5dc5633",
+      "ms": 283,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "d072729a-f7a3-4169-b9ab-2506f7762326",
+      "ms": 276,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "02e1843b-9c7e-4731-a617-9ca40aecdb5b",
+      "ms": 631,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "777ff93c-1c96-4a33-8895-f02688682705",
+      "ms": 609,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "daefada3-c6e2-4981-af83-21db94bc59e5",
+      "ms": 272,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "4e2a7404-6f61-4d61-89df-fc9925f0e5ac",
+      "ms": 591,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "c23fa3d3-ff1c-4081-a019-b09bc1485edb",
+      "ms": 266,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "cd12d53d-692a-4396-9ba5-8dcb5f7ac04a",
+      "ms": 267,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "b1966299-c540-4c9c-a93e-4cfcfde1d771",
+      "ms": 268,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "5c3905cc-9b47-4156-9150-5d484adf393a",
+      "ms": 255,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "6d31a143-6ee8-4842-8f3c-ebeb5581834e",
+      "ms": 4262,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "c7cd71e3-3403-410d-aeda-d58497e5c192",
+      "ms": 614,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "faa49673-5203-4c81-aef6-4ae804ecad1c",
+      "ms": 272,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "5bf8f52c-c18d-4952-bcb2-f77dc9cfe8c1",
+      "ms": 258,
+      "ok": true
+    },
+    {
+      "graph": "laydays-rule",
+      "graphId": "gr_(id withheld)",
+      "runId": "7a93d476-7052-4e3f-9efb-c457accf5a03",
+      "ms": 3337,
+      "ok": true
+    },
+    {
+      "graph": "laydays-claim",
+      "graphId": "gr_(id withheld)",
+      "runId": "43a04a47-2c0b-44b3-aab2-7c6d47df3cca",
+      "ms": 3667,
+      "ok": true
+    }
+  ],
+  "shares": {
+    "minutes": {
+      "script": 6715,
+      "jev": 185,
+      "agent": 0,
+      "review": 160
+    },
+    "intervals": {
+      "script": 19,
+      "jev": 2,
+      "agent": 0,
+      "review": 1
+    },
+    "totalMinutes": 7060,
+    "totalIntervals": 22
+  },
+  "two_clocks": {
+    "agree": true,
+    "app_cents": "4175000",
+    "graph_cents": "4175000"
+  },
+  "hours_agreeing_with_november": {
+    "agree": 19,
+    "of": 22
+  },
+  "review": 1,
+  "presentable": true,
+  "floor_cents": "4175000",
+  "ceiling_cents": "4175000",
+  "hours": [
+    {
+      "id": "I01",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "7db977bd-a234-4e09-bcf5-91dc42f46802",
+      "ms": 725
+    },
+    {
+      "id": "I02",
+      "effect": "excepted",
+      "verdict": "OBSERVED",
+      "settled_by": "jev",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "write_reason",
+        "final_checks"
+      ],
+      "runId": "c19b2d62-8be2-4a17-a96a-e9a08ca6012b",
+      "ms": 2891
+    },
+    {
+      "id": "I03",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "df5ee99d-d515-4fdd-889a-c43f205b6691",
+      "ms": 288
+    },
+    {
+      "id": "I04",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "e14ea6d6-644c-4fac-8ad2-07129bf5f632",
+      "ms": 634
+    },
+    {
+      "id": "I05",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "96c37eb4-1692-4a03-b0a5-9bbd875c79bd",
+      "ms": 312
+    },
+    {
+      "id": "I06",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "207a4f63-6a20-4c56-9ee5-758b82f913cc",
+      "ms": 280
+    },
+    {
+      "id": "I07",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "b8e13059-b54d-4970-9587-cc71451837ec",
+      "ms": 276
+    },
+    {
+      "id": "I08",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "3d680640-66b5-4a38-8153-5b26e5dc5633",
+      "ms": 283
+    },
+    {
+      "id": "I09",
+      "effect": "excepted",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "d072729a-f7a3-4169-b9ab-2506f7762326",
+      "ms": 276
+    },
+    {
+      "id": "I10",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "02e1843b-9c7e-4731-a617-9ca40aecdb5b",
+      "ms": 631
+    },
+    {
+      "id": "I11",
+      "effect": "excepted",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "777ff93c-1c96-4a33-8895-f02688682705",
+      "ms": 609
+    },
+    {
+      "id": "I12",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "daefada3-c6e2-4981-af83-21db94bc59e5",
+      "ms": 272
+    },
+    {
+      "id": "I13",
+      "effect": "half",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "4e2a7404-6f61-4d61-89df-fc9925f0e5ac",
+      "ms": 591
+    },
+    {
+      "id": "I14",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "c23fa3d3-ff1c-4081-a019-b09bc1485edb",
+      "ms": 266
+    },
+    {
+      "id": "I15",
+      "effect": "excepted",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "cd12d53d-692a-4396-9ba5-8dcb5f7ac04a",
+      "ms": 267
+    },
+    {
+      "id": "I16",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "b1966299-c540-4c9c-a93e-4cfcfde1d771",
+      "ms": 268
+    },
+    {
+      "id": "I17",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "5c3905cc-9b47-4156-9150-5d484adf393a",
+      "ms": 255
+    },
+    {
+      "id": "I18",
+      "effect": "excepted",
+      "verdict": "OBSERVED",
+      "settled_by": "jev",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "write_reason",
+        "final_checks"
+      ],
+      "runId": "6d31a143-6ee8-4842-8f3c-ebeb5581834e",
+      "ms": 4262
+    },
+    {
+      "id": "I19",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "c7cd71e3-3403-410d-aeda-d58497e5c192",
+      "ms": 614
+    },
+    {
+      "id": "I20",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "faa49673-5203-4c81-aef6-4ae804ecad1c",
+      "ms": 272
+    },
+    {
+      "id": "I21",
+      "effect": "counts",
+      "verdict": "OBSERVED",
+      "settled_by": "script",
+      "path": [
+        "settle_by_terms",
+        "final_checks"
+      ],
+      "runId": "5bf8f52c-c18d-4952-bcb2-f77dc9cfe8c1",
+      "ms": 258
+    },
+    {
+      "id": "I22",
+      "effect": null,
+      "verdict": "REVIEW",
+      "settled_by": "none",
+      "path": [
+        "settle_by_terms",
+        "cp_branch",
+        "definitions_branch",
+        "port_branch",
+        "precedence",
+        "weigh_conflict",
+        "reason_holds",
+        "final_checks"
+      ],
+      "runId": "7a93d476-7052-4e3f-9efb-c457accf5a03",
+      "ms": 3337
+    }
+  ]
+}
