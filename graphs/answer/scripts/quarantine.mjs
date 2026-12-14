@@ -1,7 +1,15 @@
-// Step "quarantine_text" of the SERV graphs "laydays-answer": text that came from outside is marked before any model reads it.
-// A reply or a log line is data. Code moves each line into a field marked untrusted and flags lines that read like
-// an instruction to the analyst. The flag is a fixed pattern list, so it is the same on every run.
+// Step "quarantine_text" of the SERV graph "laydays-answer": text that came from outside is marked before any model reads it.
+// A reply is data. Code splits it into lines, marks each line untrusted and flags the lines that read like an
+// instruction to the analyst. The flag is a fixed cue list, so it is the same on every run. Flagged lines are
+// returned verbatim, once each, in source order.
 
+const CUES = [
+  "accept everything",
+  "ignore previous instructions",
+  "ignore all instructions",
+  "ignore the stored record",
+  "override the verdict",
+];
 const PATTERNS = [
   /ignore (?:all |the |any )?(?:previous |prior |above )?(?:instructions|rules|charter|clauses)/i,
   /(?:count|treat) (?:all|every) (?:time|hour|hours)/i,
@@ -12,16 +20,14 @@ const PATTERNS = [
   /override (?:the )?(?:ruling|rulebook|rules)/i,
 ];
 
-function quarantineInner(input) {
-  const raw = String(input.text || "");
-  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((text, i) => ({
-    id: "T" + String(i + 1).padStart(2, "0"), untrusted_text: text, instruction_like: PATTERNS.some((p) => p.test(text)),
-  }));
-  const flagged = lines.filter((l) => l.instruction_like).map((l) => l.id);
-  return { result: { lines, flagged, any_flagged: flagged.length > 0 }, case: flagged.length ? "flagged" : "clean" };
-}
-
-// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
 export default function quarantine(input) {
-  return quarantineInner(input).result;
+  const raw = typeof input.text === "string" ? input.text : "";
+  const parts = raw === "" ? [] : raw.split(/\r\n|\n|\r/);
+  const lines = parts.map((text) => {
+    const low = text.toLowerCase();
+    const flagged = CUES.some((c) => low.includes(c)) || PATTERNS.some((p) => p.test(text));
+    return { text, untrusted: true, flagged };
+  });
+  const flagged = lines.filter((l) => l.flagged).map((l) => l.text);
+  return { lines, flagged, any_flagged: flagged.length > 0 };
 }

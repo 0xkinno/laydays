@@ -1,17 +1,47 @@
 // Step "settlement_math" of the SERV graph "laydays-answer": the amount the charterer accepts and the amount in dispute, in code.
-// Money is integer cents. The two numbers add up to the claim, and they are the exact amounts the charterer's
-// answer() call on the ledger must carry. No model sees a cent.
+// Money is integer cents and no model sees a cent. Items with a stored hour are grouped by that hour: its original
+// share counts once, with the last upheld correction. A share is accepted only when the charterer said so, nobody
+// disputed it and nothing about it was conceded.
 
-function settlementMathInner(input) {
-  const claim = input.claim_cents;
-  const disputed = input.items.filter((i) => i.status === "maintained" || i.status === "needs_meera").reduce((a, i) => a + i.cents, 0);
-  const conceded = input.items.filter((i) => i.status === "conceded").reduce((a, i) => a + i.cents, 0);
-  const disputedCents = Math.min(claim, disputed);
-  const acceptedCents = claim - disputedCents;
-  return { result: { claim_cents: claim, accepted_cents: acceptedCents, disputed_cents: disputedCents, conceded_cents: conceded, sums_to_claim: acceptedCents + disputedCents === claim }, case: "ok" };
+const SAFE = 9007199254740991;
+
+function text(cents) {
+  const neg = cents < 0;
+  const a = Math.abs(cents);
+  const whole = Math.floor(a / 100);
+  const frac = String(a % 100).padStart(2, "0");
+  return (neg ? "-" : "") + whole + "." + frac;
 }
 
-// This step does not route, so the graph takes the plain answer object (steps that route return a result and a case).
 export default function settlementMath(input) {
-  return settlementMathInner(input).result;
+  const claim = input.claim_cents;
+  const items = Array.isArray(input.items) ? input.items : [];
+  const groups = new Map();
+  for (const it of items) {
+    if (it.interval_id === null || it.interval_id === undefined) continue;
+    let g = groups.get(it.interval_id);
+    if (!g) { g = { cents: it.cents, correction: 0, accepts: false, disputes: false, conceded: false }; groups.set(it.interval_id, g); }
+    if (it.status === "upheld") g.correction = it.difference_cents;
+    if (it.stance === "accepts") g.accepts = true;
+    if (it.stance === "disputes") g.disputes = true;
+    if (it.status === "conceded") g.conceded = true;
+  }
+  let accepted = 0;
+  let conceded = 0;
+  for (const g of groups.values()) {
+    const adjusted = g.cents + g.correction;
+    if (g.accepts && !g.disputes && !g.conceded) accepted += adjusted;
+    if (g.conceded) conceded += g.cents;
+    else if (g.correction < 0) conceded += -g.correction;
+  }
+  const disputed = claim - accepted;
+  const ok = Number.isSafeInteger(claim) && Number.isSafeInteger(accepted) && Number.isSafeInteger(disputed) && Number.isSafeInteger(conceded)
+    && Math.abs(accepted) <= SAFE && Math.abs(disputed) <= SAFE && accepted + disputed === claim;
+  const math = ok
+    ? { claim_cents: claim, accepted_cents: accepted, disputed_cents: disputed, conceded_cents: conceded, sums_to_claim: true, accepted_amount_text: text(accepted), disputed_amount_text: text(disputed) }
+    : { claim_cents: claim, accepted_cents: 0, disputed_cents: claim, conceded_cents: 0, sums_to_claim: false, accepted_amount_text: "0.00", disputed_amount_text: Number.isSafeInteger(claim) ? text(claim) : "0.00" };
+  return {
+    math,
+    items: items.map((i) => ({ interval_id: i.interval_id === null || i.interval_id === undefined ? "unknown" : i.interval_id, category: i.category, status: i.status, why: i.why })),
+  };
 }
