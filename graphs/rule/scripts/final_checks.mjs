@@ -32,7 +32,7 @@ function finalChecksInner(input) {
   if (!clauseIds.every(knownClause)) return fail("a clause id is not in any rulebook");
   if (!lineIds.every(knownLine)) return fail("a log line id is not in the log");
 
-  if (precedence.effect === "ambiguous") {
+  if (precedence.effect === null || precedence.effect === "ambiguous") {
     path.push("weigh_conflict", "reason_holds");
     const suggestion = weighed && holds === "supported" ? { effect: weighed.effect, clause_ids: weighed.clause_ids, sentences: weighed.sentences } : null;
     if (suggestion && !suggestion.clause_ids.every(knownClause)) return fail("the larger model cited a clause that does not exist", { settled_by: "agent" });

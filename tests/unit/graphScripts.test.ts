@@ -43,8 +43,8 @@ describe("precedence script equals lib/laytime/precedence.ts", () => {
       const branches: Branch[] = [{ rulebook: "charter_party", finding: a, clause_id: "x" }, { rulebook: "laytime_definitions", finding: b, clause_id: "y" }, { rulebook: "port_rules", finding: c, clause_id: "z" }];
       const app = resolve(branches);
       const g = precedenceStep({ cp: { finding: a, clause_id: "x" }, definitions: { finding: b, clause_id: "y" }, port: { finding: c, clause_id: "z" } });
-      expect(g.result.effect).toBe(app.effect);
-      expect(g.result.decided_by).toBe(app.decidedBy);
+      expect(g.result.effect).toBe(app.effect === "ambiguous" ? null : app.effect);
+      expect(g.result.decided_by).toBe(({ charter_party: "cp", laytime_definitions: "definitions", port_rules: "port" } as any)[app.decidedBy as string] ?? null);
       expect(g.result.conflict).toBe(app.conflict);
       expect(g.case).toBe(app.effect === "ambiguous" ? "conflict" : "resolved");
     }
@@ -52,7 +52,7 @@ describe("precedence script equals lib/laytime/precedence.ts", () => {
   it("refuses a decision whose route and named word differ", () => {
     const g = precedenceStep({ cp: { finding: "counts", route: "excepted", clause_id: "CP-1" }, definitions: { finding: "silent", clause_id: "none" }, port: { finding: "silent", clause_id: "none" } });
     expect(g.result.refused).toMatch(/routed as excepted but named counts/);
-    expect(g.result.effect).toBe("ambiguous");
+    expect(g.result.effect).toBeNull();
   });
 });
 

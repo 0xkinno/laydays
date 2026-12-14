@@ -5,7 +5,7 @@
 
 const WORDS = ["counts", "excepted", "half", "ambiguous", "silent"];
 
-export default function precedence(input) {
+function precedenceInner(input) {
   const names = ["cp", "definitions", "port"];
   const b = {};
   for (const n of names) {
@@ -50,4 +50,12 @@ export default function precedence(input) {
   function refuse(why) {
     return { result: { effect: "ambiguous", decided_by: null, conflict: false, note: why, clause_ids: [], applies_on_demurrage: false, refused: why }, case: "conflict" };
   }
+}
+
+// The graph's output schema names the deciding rulebook cp, definitions or port, and gives an unresolved effect as null.
+const WHO = { charter_party: "cp", laytime_definitions: "definitions", port_rules: "port" };
+export default function precedence(input) {
+  const o = precedenceInner(input);
+  const r = o.result;
+  return { result: { ...r, effect: r.effect === "ambiguous" ? null : r.effect, decided_by: r.decided_by ? WHO[r.decided_by] : null }, case: o.case };
 }
