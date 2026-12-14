@@ -63,17 +63,17 @@ export default function parseClassify(input) {
     const minutes = parseTime(ln.stamp, offset);
     const flagged = INSTRUCTION.some((p) => p.test(ln.text));
     if (flagged) untrusted.push({ line_id: ln.id, reason: "reads like an instruction to the analyst" });
-    if (minutes === null) { unmatched.push({ line_id: ln.id, text: ln.text, why: "no readable time" }); continue; }
+    if (minutes === null) { unmatched.push({ line_id: ln.id, text: ln.text }); continue; }
     const hit = TABLE.find(([re]) => re.test(ln.text));
-    if (!hit) { unmatched.push({ line_id: ln.id, text: ln.text, why: "wording not in the phrase table" }); continue; }
+    if (!hit) { unmatched.push({ line_id: ln.id, text: ln.text }); continue; }
     let [, kind, cause] = hit;
     if (kind === "ALLFAST_RESUME") { kind = open === "shifting_start" ? "shifting_end" : "all_fast"; cause = open === "shifting_start" ? "terminal_request" : "none"; }
-    if (flagged && kind !== "remark") { events.push({ line_id: ln.id, at_minutes: minutes, kind: "remark", cause: "none", source: "table" }); continue; }
+    if (flagged && kind !== "remark") { events.push({ line_id: ln.id, at: local(minutes, offset), kind: "remark", cause: "none" }); continue; }
     if (/_start$/.test(kind)) open = kind; else if (/_end$/.test(kind)) open = null;
-    events.push({ line_id: ln.id, at_minutes: minutes, kind, cause, source: "table" });
+    events.push({ line_id: ln.id, at: local(minutes, offset), kind, cause });
   }
   return {
-    result: { lines: lines.map((l) => ({ id: l.id, text: l.text })), events, unmatched, untrusted, matched_share_percent: lines.length ? Math.round((events.length / lines.length) * 1000) / 10 : 0 },
+    result: { lines: lines.map((l) => { const mm = parseTime(l.stamp, offset); return { line_id: l.id, at: mm === null ? "" : local(mm, offset), text: l.text }; }), events, unmatched, untrusted, matched_share_percent: lines.length ? Math.round((events.length / lines.length) * 1000) / 10 : 0 },
     case: unmatched.length ? "needs_reader" : "all_matched",
   };
 }
@@ -86,4 +86,10 @@ function parseTime(stamp, defaultOffset) {
   if (m[6] === "Z") off = 0;
   else if (m[6]) { const s = m[6][0] === "-" ? -1 : 1; const d = m[6].replace(/[^0-9]/g, ""); off = s * (+d.slice(0, 2) * 60 + +d.slice(2, 4)); }
   return utc - off;
+}
+
+function local(minutes, offset) {
+  const d = new Date((minutes + offset) * 60000);
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + "T" + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
 }

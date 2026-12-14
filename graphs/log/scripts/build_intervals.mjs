@@ -7,7 +7,8 @@ const STATE_BREAKERS = ["remark", "other", "departure"];
 export default function buildIntervals(input) {
   // Lines the small model read carry a local time as text; code turns it into minutes. A line with no usable time is left out.
   const read = (input.read_events || []).map((e) => ({ line_id: e.line_id, at_minutes: toMinutes(e.at, input.default_offset_minutes || 0), kind: e.kind, cause: e.cause || "none", source: "model" })).filter((e) => e.at_minutes !== null);
-  const evs = [...input.events, ...read].sort((a, b) => a.at_minutes - b.at_minutes);
+  const table = (input.events || []).map((e) => ({ line_id: e.line_id, at_minutes: toMinutes(e.at, input.default_offset_minutes || 0), kind: e.kind, cause: e.cause || "none", source: "table" })).filter((e) => e.at_minutes !== null);
+  const evs = [...table, ...read].sort((a, b) => a.at_minutes - b.at_minutes);
   const nor = evs.find((e) => e.kind === "nor_tendered");
   const fp = evs.find((e) => e.kind === "free_pratique");
   const ops = evs.find((e) => e.kind === "ops_commenced");
