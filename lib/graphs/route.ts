@@ -64,7 +64,7 @@ export function allowedNumbersFor(i: { id: string; from: number; to: number }, o
 
 export interface GraphRouteArgs {
   sofRaw: string; cp: CpData; calendar: CalendarData; definitions: Clause[];
-  terms: Record<string, unknown>; offsetMinutes: number; nowMinutes: number;
+  terms: Record<string, unknown>; offsetMinutes: number; nowMinutes?: number;
   documents?: { name: string; first_page: string; sha256: string }[];
   progress?: (s: { stage: string; detail: string; done?: number; total?: number }) => void;
 }
@@ -115,7 +115,7 @@ export async function ruleVoyageViaGraphs(args: GraphRouteArgs, runner: GraphRun
   const claim = await runner.run("laydays-claim", {
     allowed_minutes: args.cp.laytimeAllowedMinutes, commences_at: log.output.commences_at, rate_cents_per_day: Number(args.cp.demurrageRateCentsPerDay), despatch_half_rate: args.cp.despatchHalfRate,
     intervals: floor.intervals.map((i) => ({ id: i.id, from: i.from, to: i.to, effect: i.effect, applies_on_demurrage: i.appliesOnDemurrage })),
-    completion_minutes: log.output.completed_at, bar_days: args.cp.timeBarDays, now_minutes: args.nowMinutes,
+    completion_minutes: log.output.completed_at, bar_days: args.cp.timeBarDays, now_minutes: args.nowMinutes ?? log.output.completed_at + 1440,
     required: args.cp.requiredDocuments.map((d) => ({ key: d.key, bit: d.bit })), documents: args.documents ?? [],
     clause_text: args.cp.clauses.find((c) => /time bar/i.test(c.title))?.text ?? "",
   }, claimAnswerZ);

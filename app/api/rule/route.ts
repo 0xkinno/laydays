@@ -1,5 +1,6 @@
 import { ruleVoyage, type CpData } from "@/lib/pipeline";
 import { DEMO } from "@/lib/serv/rulebooks.generated";
+import { chosenRoute, graphRunView, ruleViaGraphs } from "@/lib/graphs/live";
 import { addSpend, checkVisitor } from "@/lib/caps";
 
 export const maxDuration = 300;
@@ -20,6 +21,11 @@ export async function POST(req: Request) {
     async start(c) {
       const send = (o: unknown) => c.enqueue(enc.encode(ser(o) + "\n"));
       try {
+        if (chosenRoute() === "graph") {
+          const v = await ruleViaGraphs(sof, (p) => send({ type: "progress", ...p }));
+          send({ type: "result", run: graphRunView(v) });
+          return;
+        }
         const run = await ruleVoyage({ sofRaw: sof, cp: DEMO.cp as unknown as CpData, calendar: DEMO.calendar as never, offsetMinutes: -300, sabotage: null, progress: (p) => send({ type: "progress", ...p }) });
         addSpend(run.totalCostUsd);
         send({ type: "result", run });

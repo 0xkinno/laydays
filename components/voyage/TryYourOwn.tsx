@@ -5,8 +5,8 @@ import { VerdictChip } from "@/components/ui/VerdictChip";
 import { formatDhm, formatUsd } from "@/lib/laytime/money";
 
 interface Step { stage: string; detail: string }
-interface RunInterval { id: string; from: number; to: number; text: string; finalEffect: "counts" | "excepted" | "half" | null; ruling: { clause_ids: string[]; reason: string; problems: string[] } }
-interface Run { intervals: RunInterval[]; reviewCount: number; floorCents: string; ceilingCents: string; totalCostUsd: number; quarantined: { line_id: string }[]; statement: { demurrageMinutes: number } }
+interface RunInterval { id: string; from: number; to: number; text: string; finalEffect: "counts" | "excepted" | "half" | null; settledBy?: string; ruling: { clause_ids: string[]; reason: string; problems: string[] } }
+interface Run { route?: "graph"; totalMs?: number; clocks?: { agree: boolean; appCents: string; graphCents: string }; shares?: { minutes: { script: number }; totalMinutes: number }; intervals: RunInterval[]; reviewCount: number; floorCents: string; ceilingCents: string; totalCostUsd: number | null; quarantined: { line_id: string }[]; statement: { demurrageMinutes: number } }
 
 export function TryYourOwn({ sample }: { sample: string }) {
   const [text, setText] = useState(sample);
@@ -51,11 +51,12 @@ export function TryYourOwn({ sample }: { sample: string }) {
           <div className="mt-4">
             <TideStrip items={run.intervals.map((i) => ({ id: i.id, minutes: i.to - i.from, effect: i.finalEffect }))} height={56} />
             <p className="display mt-4 text-4xl">{formatUsd(BigInt(run.floorCents))}</p>
-            <p className="text-xs text-ink-soft">{formatDhm(run.statement.demurrageMinutes)} on demurrage · {run.reviewCount} in review · run cost ${run.totalCostUsd.toFixed(4)}{run.reviewCount > 0 ? ` · up to ${formatUsd(BigInt(run.ceilingCents))} if review intervals count` : ""}</p>
+            <p className="text-xs text-ink-soft">{formatDhm(run.statement.demurrageMinutes)} on demurrage · {run.reviewCount} in review · {run.totalCostUsd === null ? `${((run.totalMs ?? 0) / 1000).toFixed(1)} s on the graphs` : `run cost $${run.totalCostUsd.toFixed(4)}`}{run.reviewCount > 0 ? ` · up to ${formatUsd(BigInt(run.ceilingCents))} if review intervals count` : ""}</p>
+            {run.route === "graph" && run.shares && run.clocks && <p className="mt-2 text-xs">Ruled by the SERV graphs. Script settled {Math.round((100 * run.shares.minutes.script) / Math.max(1, run.shares.totalMinutes))}% of the minutes. Graph clock {formatUsd(BigInt(run.clocks.graphCents))} {run.clocks.agree ? "matches" : "does not match"} app clock {formatUsd(BigInt(run.clocks.appCents))}.</p>}
             {run.quarantined.length > 0 && <p className="mt-2 text-xs">Prompt Guard refused lines {run.quarantined.map((q) => q.line_id).join(", ")}. They were set aside and not read.</p>}
             <ul className="mt-3 max-h-80 space-y-2 overflow-auto text-sm">
               {run.intervals.map((i) => (
-                <li key={i.id} className="rounded-[10px] border hair p-2.5"><div className="flex items-center justify-between"><span className="font-mono text-xs">{i.id} · {i.ruling.clause_ids.join(", ")}</span><VerdictChip verdict={i.finalEffect ? "OBSERVED" : "REVIEW"} /></div><p className="mt-1 text-ink-soft">{i.ruling.reason}</p></li>
+                <li key={i.id} className="rounded-[10px] border hair p-2.5"><div className="flex items-center justify-between"><span className="font-mono text-xs">{i.id} · {i.ruling.clause_ids.join(", ")}{i.settledBy ? ` · ${i.settledBy}` : ""}</span><VerdictChip verdict={i.finalEffect ? "OBSERVED" : "REVIEW"} /></div><p className="mt-1 text-ink-soft">{i.ruling.reason}</p></li>
               ))}
             </ul>
           </div>

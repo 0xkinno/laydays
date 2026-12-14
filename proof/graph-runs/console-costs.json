@@ -1,0 +1,12 @@
+{
+  "source": "SERV console, Graphs page, read 2026-12-14. Screenshot figures, copied as shown.",
+  "note": "Run counts include test runs and simulations made while building. Recorded cost covers only runs with usage records and may be incomplete.",
+  "organization": { "graphs": 4, "total_runs": 258, "completion_rate_percent": 94.19, "recorded_cost_usd": 0.07, "runs_with_usage": "243 of 258" },
+  "graphs": {
+    "laydays-log": { "runs": 24, "completion_percent": 83.33, "completed": 20, "recorded_cost_usd": 0.01, "agents": 1, "decisions": 1, "scripts": 3 },
+    "laydays-rule": { "runs": 223, "completion_percent": 99.1, "completed": 221, "recorded_cost_usd": 0.06, "agents": 3, "decisions": 4, "scripts": 3 },
+    "laydays-claim": { "runs": 9, "completion_percent": 11.11, "completed": 1, "recorded_cost_usd": 0.001, "agents": 2, "decisions": 2, "scripts": 5 },
+    "laydays-answer": { "runs": 2, "completion_percent": 50, "completed": 1, "recorded_cost_usd": 0.002, "agents": 3, "decisions": 2, "scripts": 5 }
+  },
+  "reading": "The failed runs are the schema and step-budget errors fixed while wiring the console graphs (claim 9 runs, 1 completed before the fixes). The last full voyage ran 22 rule runs, one log run and one claim run with no failures."
+}

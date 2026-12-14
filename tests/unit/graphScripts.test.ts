@@ -291,3 +291,16 @@ describe("answer graph scripts follow the console's generated contracts", () => 
     expect((answerFinal({ ...base, math: { ...math, sums_to_claim: false } }) as any).accepted_cents).toBe(0);
   });
 });
+
+import { chosenRoute } from "../../lib/graphs/live";
+describe("LAYDAYS_ROUTE", () => {
+  const ids = { LAYDAYS_GRAPH_LOG: "gr_a", LAYDAYS_GRAPH_RULE: "gr_b", LAYDAYS_GRAPH_CLAIM: "gr_c", LAYDAYS_GRAPH_ANSWER: "gr_d" };
+  it("defaults to graph with all four ids, crew without", () => {
+    expect(chosenRoute(ids)).toBe("graph");
+    expect(chosenRoute({})).toBe("crew");
+  });
+  it("an explicit choice wins", () => {
+    expect(chosenRoute({ ...ids, LAYDAYS_ROUTE: "crew" })).toBe("crew");
+    expect(chosenRoute({ LAYDAYS_ROUTE: "graph" })).toBe("graph");
+  });
+});
